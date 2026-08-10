@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una pregunta para ti ❤️</title>
+
+    <style>
+    body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #ff758c,
+        #ff7eb3
+    );
+
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+
+.pantalla {
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    padding: 50px;
+
+    border-radius: 25px;
+
+    width: 80%;
+    max-width: 600px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.2);
+
+    animation: aparecer 1s ease;
+}
+
+
+.oculta {
+    display: none;
+}
+
+
+h1 {
+    font-size: 40px;
+
+    margin-bottom: 20px;
+}
+
+
+p {
+    font-size: 20px;
+
+    line-height: 1.7;
+}
+
+
+.corazon {
+    font-size: 80px;
+
+    animation: latido 1s infinite;
+}
+
+
+button {
+
+    margin: 10px;
+
+    padding: 15px 30px;
+
+    font-size: 18px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: white;
+
+    color: #ff4f81;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+button:hover {
+
+    transform: scale(1.1);
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.2);
+}
+
+
+/* Animación del corazón */
+
+@keyframes latido {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* Animación de entrada */
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+    </style>
+</head>
+
+<body>
+<body>
+
+    <!-- PRIMERA PANTALLA -->
+    <div id="inicio" class="pantalla">
+
+        <div class="corazon">❤️</div>
+
+        <h1>Hola, mi Belencita hermosa</h1>
+
+        <p>
+            Tengo algo importante que decirte...
+        </p>
+
+        <p>
+            He preparado esta pequeña página especialmente para ti.
+        </p>
+
+        <button onclick="mostrarCarta()">
+            Abrir mi mensaje 💌
+        </button>
+
+    </div>
+
+
+    <!-- SEGUNDA PANTALLA -->
+    <div id="carta" class="pantalla oculta">
+
+        <div class="corazon">💖</div>
+
+        <h1>Para ti</h1>
+
+        <p>
+            No sé exactamente en qué momento
+            comenzaste a ser alguien tan especial para mí.
+        </p>
+
+        <p>
+            Pero poco a poco empecé a disfrutar más
+            cada conversación, cada momento y cada sonrisa.
+        </p>
+
+        <p>
+            Y hoy quiero decirte algo que llevo
+            un tiempo guardando en mi corazón.
+        </p>
+
+        <button onclick="mostrarPregunta()">
+            Continuar ❤️
+        </button>
+
+    </div>
+
+
+    <!-- TERCERA PANTALLA -->
+    <div id="pregunta" class="pantalla oculta">
+
+        <div class="corazon">🥰</div>
+
+        <h1>Tengo una pregunta...</h1>
+
+        <p>
+            Después de todo esto...
+        </p>
+
+        <h1>
+            ¿Quieres ser mi novia? ❤️
+        </h1>
+
+        <button onclick="aceptar()">
+            ¡SÍ! ❤️
+        </button>
+
+        <button onclick="aceptar()">
+            ¡CLARO QUE SÍ! 🥰
+        </button>
+
+    </div>
+
+
+    <!-- CUARTA PANTALLA -->
+    <div id="final" class="pantalla oculta">
+
+        <div class="corazon">💖</div>
+
+        <h1>¡Sabía que dirías que sí! 🥰</h1>
+
+        <p>
+            Gracias por aceptar compartir
+            conmigo esta nueva historia.
+        </p>
+
+        <p>
+            ❤️ Te quiero muchísimo ❤️
+        </p>
+
+    </div>
+
+
+    <script>
+
+        function mostrarCarta() {
+
+            document.getElementById("inicio").style.display = "none";
+
+            document.getElementById("carta").style.display = "block";
+
+        }
+
+
+        function mostrarPregunta() {
+
+            document.getElementById("carta").style.display = "none";
+
+            document.getElementById("pregunta").style.display = "block";
+
+        }
+
+
+        function aceptar() {
+
+            document.getElementById("pregunta").style.display = "none";
+
+            document.getElementById("final").style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+
+    
+
+</body>
+</html>
