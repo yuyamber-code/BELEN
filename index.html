@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Una pregunta para ti ❤️</title>
 
-    <style>
-    body {
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Una pregunta para ti ❤️</title>
+
+<style>
+
+body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
@@ -22,20 +27,21 @@
     );
 
     font-family: Arial, sans-serif;
+
     color: white;
 }
-
 
 .pantalla {
     text-align: center;
 
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255,255,255,0.15);
 
     padding: 50px;
 
     border-radius: 25px;
 
     width: 80%;
+
     max-width: 600px;
 
     box-shadow:
@@ -44,11 +50,9 @@
     animation: aparecer 1s ease;
 }
 
-
 .oculta {
     display: none;
 }
-
 
 h1 {
     font-size: 40px;
@@ -56,13 +60,11 @@ h1 {
     margin-bottom: 20px;
 }
 
-
 p {
     font-size: 20px;
 
     line-height: 1.7;
 }
-
 
 .corazon {
     font-size: 80px;
@@ -70,9 +72,7 @@ p {
     animation: latido 1s infinite;
 }
 
-
 button {
-
     margin: 10px;
 
     padding: 15px 30px;
@@ -94,17 +94,129 @@ button {
     transition: 0.3s;
 }
 
-
 button:hover {
-
     transform: scale(1.1);
 
     box-shadow:
         0 5px 15px rgba(0,0,0,0.2);
 }
 
+.boton-musica {
+    background: #ff4f81;
 
-/* Animación del corazón */
+    color: white;
+
+    font-size: 20px;
+
+    padding: 18px 35px;
+
+    margin-top: 20px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.2);
+}
+
+.boton-musica:hover {
+    background: #ff3366;
+
+    transform: scale(1.08);
+}
+
+
+/* CONTADOR */
+
+.contador-titulo {
+    font-size: 22px;
+
+    margin-top: 30px;
+
+    margin-bottom: 10px;
+}
+
+.fecha {
+    font-size: 16px;
+
+    margin-bottom: 20px;
+
+    font-style: italic;
+}
+
+.contador {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin: 20px 0;
+}
+
+.tiempo {
+    background: rgba(255,255,255,0.20);
+
+    padding: 15px 12px;
+
+    border-radius: 15px;
+
+    min-width: 75px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.15);
+}
+
+.numero {
+    display: block;
+
+    font-size: 30px;
+
+    font-weight: bold;
+}
+
+.texto-tiempo {
+    font-size: 13px;
+
+    text-transform: uppercase;
+}
+
+.mensaje-tiempo {
+    font-size: 17px;
+
+    margin-top: 15px;
+
+    font-style: italic;
+}
+
+
+/* BOTÓN DE PRUEBA */
+
+.reiniciar {
+    background: transparent;
+
+    color: rgba(255,255,255,0.7);
+
+    border: 1px solid rgba(255,255,255,0.5);
+
+    font-size: 12px;
+
+    padding: 8px 15px;
+
+    margin-top: 25px;
+}
+
+.reiniciar:hover {
+    background: rgba(255,255,255,0.15);
+
+    transform: none;
+}
+
+#mensajeMusica {
+    font-size: 16px;
+
+    margin-top: 10px;
+}
+
 
 @keyframes latido {
 
@@ -123,162 +235,631 @@ button:hover {
 }
 
 
-/* Animación de entrada */
-
 @keyframes aparecer {
 
     from {
-
         opacity: 0;
 
         transform: translateY(30px);
-
     }
 
     to {
-
         opacity: 1;
 
         transform: translateY(0);
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- PRIMERA PANTALLA -->
+
+<div id="inicio" class="pantalla">
+
+    <div class="corazon">
+        ❤️
+    </div>
+
+    <h1>
+        Hola, mi Belencita hermosa
+    </h1>
+
+    <p>
+        Tengo algo muy importante que decirle...
+    </p>
+
+    <p>
+        He preparado esta pequeña página para usted.
+    </p>
+
+    <button onclick="mostrarCarta()">
+
+        Abrir mi mensaje 💌
+
+    </button>
+
+</div>
+
+
+
+<!-- SEGUNDA PANTALLA -->
+
+<div id="carta" class="pantalla oculta">
+
+    <div class="corazon">
+        💖
+    </div>
+
+    <h1>
+        Para mi princesa hermosa
+    </h1>
+
+    <p>
+        Dios puso en mi camino a la mejor mujer que pude pedir. 
+        Tan inteligente, tan bonita y sobretodo, 
+        con un corazón enorme.
+    </p>
+
+    <p>
+        Lentamente empecé a disfrutar más
+        cada conversación, cada momento y cada sonrisa.
+    </p>
+
+    <p>
+        Hoy quiero decirle algo que llevo
+        un tiempo guardando en mi corazón y que tanto 
+        anhelaba.
+    </p>
+
+    <button onclick="mostrarPregunta()">
+
+        Continuar ❤️
+
+    </button>
+
+</div>
+
+
+
+<!-- TERCERA PANTALLA -->
+
+<div id="pregunta" class="pantalla oculta">
+
+    <div class="corazon">
+        🥰
+    </div>
+
+    <h1>
+        Tengo una pregunta...
+    </h1>
+
+    <p>
+        Después de todo esto...
+    </p>
+
+    <h1>
+        ¿Quiere ser mi novia? ❤️
+    </h1>
+
+    <button onclick="aceptar()">
+
+        ¡SÍ! ❤️
+
+    </button>
+
+    <button onclick="aceptar()">
+
+        ¡CLARO QUE SÍ! 🥰
+
+    </button>
+
+</div>
+
+
+
+<!-- CUARTA PANTALLA -->
+
+<div id="final" class="pantalla oculta">
+
+    <div class="corazon">
+        💕
+    </div>
+
+    <h1>
+        ¡Mi amor! ❤️
+    </h1>
+
+    <p>
+        Ahora comienza nuestra historia... 💕
+    </p>
+
+    <p>
+        Gracias por aceptar ser mi novia. 🥰
+    </p>
+
+    <p>
+        Le quiero muchísimo. ❤️
+    </p>
+
+
+    <!-- CONTADOR -->
+
+    <div class="contador-titulo">
+
+        ❤️ Nuestra historia comenzó hace...
+
+    </div>
+
+
+    <div id="fechaInicio" class="fecha">
+
+    </div>
+
+
+    <div class="contador">
+
+
+        <div class="tiempo">
+
+            <span
+                id="dias"
+                class="numero">
+                0
+            </span>
+
+            <span class="texto-tiempo">
+                días
+            </span>
+
+        </div>
+
+
+        <div class="tiempo">
+
+            <span
+                id="horas"
+                class="numero">
+                00
+            </span>
+
+            <span class="texto-tiempo">
+                horas
+            </span>
+
+        </div>
+
+
+        <div class="tiempo">
+
+            <span
+                id="minutos"
+                class="numero">
+                00
+            </span>
+
+            <span class="texto-tiempo">
+                minutos
+            </span>
+
+        </div>
+
+
+        <div class="tiempo">
+
+            <span
+                id="segundos"
+                class="numero">
+                00
+            </span>
+
+            <span class="texto-tiempo">
+                segundos
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <p class="mensaje-tiempo">
+
+        "El tiempo empezó a contar desde que dijiste que sí. ❤️"
+
+    </p>
+
+
+
+    <!-- BOTÓN DE MÚSICA -->
+
+    <button
+        id="botonMusica"
+        class="boton-musica"
+        onclick="reproducirMusica()">
+
+        ▶️ Reproducir nuestra canción ❤️
+
+    </button>
+
+
+    <br>
+
+
+    <!-- CANCIÓN -->
+
+    <audio
+        id="cancion"
+        controls
+        preload="metadata"
+        style="margin-top:20px;width:100%;">
+
+        <source
+            src="cancion.mp3"
+            type="audio/mpeg">
+
+        Tu navegador no soporta audio.
+
+    </audio>
+
+
+    <p id="mensajeMusica"></p>
+
+
+    <!-- BOTÓN DE PRUEBA -->
+
+    <button
+        class="reiniciar"
+        onclick="reiniciarContador()">
+
+        🔄 Reiniciar contador (prueba)
+
+    </button>
+
+
+</div>
+
+
+
+<script>
+
+
+/* ========================================= */
+/* CONTADOR PERMANENTE */
+/* ========================================= */
+
+
+const CLAVE_CONTADOR =
+    "fechaInicioHistoriaBelencita";
+
+
+function aceptar() {
+
+
+    /*
+    Guardar la fecha solamente
+    la primera vez que pulse SÍ.
+    */
+
+
+    if (
+        !localStorage.getItem(
+            CLAVE_CONTADOR
+        )
+    ) {
+
+        localStorage.setItem(
+            CLAVE_CONTADOR,
+            new Date().getTime()
+        );
+
+    }
+
+
+    document
+        .getElementById("pregunta")
+        .classList.add("oculta");
+
+
+    document
+        .getElementById("final")
+        .classList.remove("oculta");
+
+
+    mostrarFecha();
+
+    actualizarContador();
+
+}
+
+
+
+function mostrarFecha() {
+
+
+    const fechaGuardada =
+        localStorage.getItem(
+            CLAVE_CONTADOR
+        );
+
+
+    if (!fechaGuardada) {
+        return;
+    }
+
+
+    const fecha =
+        new Date(
+            parseInt(fechaGuardada)
+        );
+
+
+    const opciones = {
+
+        day: "numeric",
+
+        month: "long",
+
+        year: "numeric",
+
+        hour: "2-digit",
+
+        minute: "2-digit"
+
+    };
+
+
+    document
+        .getElementById("fechaInicio")
+        .textContent =
+        "Desde el " +
+        fecha.toLocaleDateString(
+            "es-ES",
+            opciones
+        );
+
+}
+
+
+
+function actualizarContador() {
+
+
+    const fechaInicio =
+        parseInt(
+            localStorage.getItem(
+                CLAVE_CONTADOR
+            )
+        );
+
+
+    if (!fechaInicio) {
+        return;
+    }
+
+
+    const ahora =
+        new Date().getTime();
+
+
+    const diferencia =
+        ahora - fechaInicio;
+
+
+    const segundosTotales =
+        Math.floor(
+            diferencia / 1000
+        );
+
+
+    const dias =
+        Math.floor(
+            segundosTotales / 86400
+        );
+
+
+    const horas =
+        Math.floor(
+            (segundosTotales % 86400) / 3600
+        );
+
+
+    const minutos =
+        Math.floor(
+            (segundosTotales % 3600) / 60
+        );
+
+
+    const segundos =
+        segundosTotales % 60;
+
+
+    document
+        .getElementById("dias")
+        .textContent =
+        dias;
+
+
+    document
+        .getElementById("horas")
+        .textContent =
+        String(horas)
+        .padStart(2,"0");
+
+
+    document
+        .getElementById("minutos")
+        .textContent =
+        String(minutos)
+        .padStart(2,"0");
+
+
+    document
+        .getElementById("segundos")
+        .textContent =
+        String(segundos)
+        .padStart(2,"0");
+
+}
+
+
+/* Actualizar cada segundo */
+
+setInterval(
+    actualizarContador,
+    1000
+);
+
+
+
+/* ========================================= */
+/* NAVEGACIÓN */
+/* ========================================= */
+
+
+function mostrarCarta() {
+
+
+    document
+        .getElementById("inicio")
+        .classList.add("oculta");
+
+
+    document
+        .getElementById("carta")
+        .classList.remove("oculta");
+
+}
+
+
+
+function mostrarPregunta() {
+
+
+    document
+        .getElementById("carta")
+        .classList.add("oculta");
+
+
+    document
+        .getElementById("pregunta")
+        .classList.remove("oculta");
+
+}
+
+
+
+/* ========================================= */
+/* MÚSICA */
+/* ========================================= */
+
+
+function reproducirMusica() {
+
+
+    const cancion =
+        document.getElementById(
+            "cancion"
+        );
+
+
+    const boton =
+        document.getElementById(
+            "botonMusica"
+        );
+
+
+    const mensaje =
+        document.getElementById(
+            "mensajeMusica"
+        );
+
+
+    if (cancion.paused) {
+
+
+        cancion.play()
+
+        .then(function() {
+
+
+            boton.innerHTML =
+                "⏸️ Pausar nuestra canción ❤️";
+
+
+            mensaje.innerHTML =
+                "🎶 Nuestra canción está sonando... 💕";
+
+        })
+
+
+        .catch(function() {
+
+
+            mensaje.innerHTML =
+                "⚠️ No se pudo reproducir la canción.";
+
+        });
+
+
+    }
+
+    else {
+
+
+        cancion.pause();
+
+
+        boton.innerHTML =
+            "▶️ Reproducir nuestra canción ❤️";
+
+
+        mensaje.innerHTML =
+            "⏸️ Canción pausada";
 
     }
 
 }
-    </style>
-</head>
-
-<body>
-<body>
-
-    <!-- PRIMERA PANTALLA -->
-    <div id="inicio" class="pantalla">
-
-        <div class="corazon">❤️</div>
-
-        <h1>Hola, mi Belencita hermosa</h1>
-
-        <p>
-            Tengo algo importante que decirte...
-        </p>
-
-        <p>
-            He preparado esta pequeña página especialmente para ti.
-        </p>
-
-        <button onclick="mostrarCarta()">
-            Abrir mi mensaje 💌
-        </button>
-
-    </div>
 
 
-    <!-- SEGUNDA PANTALLA -->
-    <div id="carta" class="pantalla oculta">
 
-        <div class="corazon">💖</div>
-
-        <h1>Para ti</h1>
-
-        <p>
-            No sé exactamente en qué momento
-            comenzaste a ser alguien tan especial para mí.
-        </p>
-
-        <p>
-            Pero poco a poco empecé a disfrutar más
-            cada conversación, cada momento y cada sonrisa.
-        </p>
-
-        <p>
-            Y hoy quiero decirte algo que llevo
-            un tiempo guardando en mi corazón.
-        </p>
-
-        <button onclick="mostrarPregunta()">
-            Continuar ❤️
-        </button>
-
-    </div>
+/* ========================================= */
+/* REINICIAR PARA PRUEBAS */
+/* ========================================= */
 
 
-    <!-- TERCERA PANTALLA -->
-    <div id="pregunta" class="pantalla oculta">
-
-        <div class="corazon">🥰</div>
-
-        <h1>Tengo una pregunta...</h1>
-
-        <p>
-            Después de todo esto...
-        </p>
-
-        <h1>
-            ¿Quieres ser mi novia? ❤️
-        </h1>
-
-        <button onclick="aceptar()">
-            ¡SÍ! ❤️
-        </button>
-
-        <button onclick="aceptar()">
-            ¡CLARO QUE SÍ! 🥰
-        </button>
-
-    </div>
+function reiniciarContador() {
 
 
-    <!-- CUARTA PANTALLA -->
-    <div id="final" class="pantalla oculta">
-
-        <div class="corazon">💖</div>
-
-        <h1>¡Sabía que dirías que sí! 🥰</h1>
-
-        <p>
-            Gracias por aceptar compartir
-            conmigo esta nueva historia.
-        </p>
-
-        <p>
-            ❤️ Te quiero muchísimo ❤️
-        </p>
-
-    </div>
+    const confirmar =
+        confirm(
+            "¿Quieres reiniciar el contador para hacer una nueva prueba?"
+        );
 
 
-    <script>
-
-        function mostrarCarta() {
-
-            document.getElementById("inicio").style.display = "none";
-
-            document.getElementById("carta").style.display = "block";
-
-        }
+    if (confirmar) {
 
 
-        function mostrarPregunta() {
-
-            document.getElementById("carta").style.display = "none";
-
-            document.getElementById("pregunta").style.display = "block";
-
-        }
+        localStorage.removeItem(
+            CLAVE_CONTADOR
+        );
 
 
-        function aceptar() {
+        location.reload();
 
-            document.getElementById("pregunta").style.display = "none";
+    }
 
-            document.getElementById("final").style.display = "block";
+}
 
-        }
 
-    </script>
+</script>
+
 
 </body>
 
-    
-
-</body>
 </html>
